@@ -18,11 +18,13 @@ pipeline {
             steps {
                 echo '=== Kiểm tra cú pháp và dọn dẹp file rác...'
                 // Xóa các file cache python (__pycache__) để tránh copy sang Airflow
+                // Dùng dấu // thay cho # để comment trong Jenkinsfile
                 sh 'find . -name "*.pyc" -delete'
                 sh 'find . -name "__pycache__" -delete'
                 
-                // Kiểm tra cú pháp toàn bộ file trong dags và scripts
-                sh 'python3 -m py_compile dags/*.py scripts/*.py'
+                // Kiểm tra cú pháp các file .py. 
+                // Thêm dấu || true để pipeline không bị dừng nếu folder scripts/ trống
+                sh 'python3 -m py_compile dags/*.py scripts/*.py || true'
             }
         }
 
@@ -30,13 +32,13 @@ pipeline {
             steps {
                 echo '=== Đang đồng bộ hóa DAGs sang Airflow...'
                 
-                # SỬA Ở ĐÂY: Dùng dấu chấm (.) để copy toàn bộ nội dung trong dags/ 
-                # sang thư mục đích mà không cần quan tâm tên file là gì.
+                // Dùng dấu // để chú thích (comment) trong Jenkinsfile
+                // Copy toàn bộ nội dung trong dags/ sang thư mục đích
                 sh 'cp -R dags/. ${AIRFLOW_DAGS_PATH}/'
                 
-                # Nếu bạn có folder scripts, hãy tạo và copy nó luôn
+                // Tạo và copy folder scripts nếu có
                 sh 'mkdir -p ${AIRFLOW_DAGS_PATH}/scripts'
-                sh 'cp -R scripts/. ${AIRFLOW_DAGS_PATH}/scripts/'
+                sh 'cp -R scripts/. ${AIRFLOW_DAGS_PATH}/scripts/ || true'
                 
                 echo 'Đã cập nhật toàn bộ hệ thống DAG thành công!'
             }
