@@ -12,7 +12,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main', 
-                    url: 'https://github.com/luyen3112/test_jenkin.git',
+                    url: 'https://github.com/luyen3112/airflow-jenkins-cicd.git',
                     credentialsId: 'luyenda_token_new'
             }
         }
