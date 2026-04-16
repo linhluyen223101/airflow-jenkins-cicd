@@ -12,7 +12,7 @@ pipeline {
             steps {
                 script {
                     // Chạy file python và bắt lấy output
-                    def output = sh(script: "python3 login_service.py", returnStdout: true).trim()
+                    def output = sh(script: "python3 main.py", returnStdout: true).trim()
                     
                     echo "Output nhận được: ${output}"
 
