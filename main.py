@@ -1,8 +1,11 @@
-def preprocess_feature(value):
-    """Giả lập xử lý 1 feature trong bộ 1000+ features của bạn"""
-    if value is None:
+def check_login(username, password):
+    # Giả lập logic kiểm tra: user='admin', pass='123'
+    if username == "admin" and password == "123":
+        return 2
+    else:
         return 0
-    return value * 2
 
 if __name__ == "__main__":
-    print(f"Result: {preprocess_feature(10)}")
+    # Test nhanh một trường hợp đúng để in ra số 2
+    result = check_login("admin", "123")
+    print(result)
