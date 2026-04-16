@@ -32,10 +32,10 @@ Airflow UI (http://<VM_IP>:8080)
   Push code DAG lên nhánh `main`
 
 * **GitHub → Jenkins (Webhook)**
-  Tự động trigger pipeline khi có code mới
+  * Public Jenkins IP bằng Ngrok
+  * Tự động trigger pipeline khi có code mới
 
 * **Jenkins Pipeline**
-  * Public Jenkins IP bằng Ngrok
   * Pull code từ GitHub
   * Kiểm tra DAG (syntax, import)
   * Nếu pass → deploy sang Airflow
