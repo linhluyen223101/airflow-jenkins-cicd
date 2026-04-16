@@ -32,7 +32,7 @@ pipeline {
                     sh """
                         # Gửi file từ Jenkins sang máy VMware dùng SCP
                         # Cần cài sshpass trong Docker Jenkins để lệnh này chạy được
-                        sshpass -p "${VM_PASS}" scp -o StrictHostKeyChecking=no -r dags/*.py ${VM_USER}@${VM_IP}:${AIRFLOW_DAGS_DIR}/
+                        sshpass -p "${VM_PASS}" scp -o StrictHostKeyChecking=no dags/*.py ${VM_USER}@${VM_IP}:${AIRFLOW_DAGS_DIR}/
                     """
                 }
             }
