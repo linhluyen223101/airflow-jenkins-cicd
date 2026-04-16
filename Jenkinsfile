@@ -10,7 +10,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main', url: 'https://github.com/luyen3112/test_jenkin.git',
-                credentialsId: 'github-pat'
+                credentialsId: 'github-token-luyen'
             }
         }
 
