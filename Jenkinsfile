@@ -1,5 +1,7 @@
 pipeline {
-    agent any
+    agent {
+            docker { image 'python:3.9-slim' } // Jenkins sẽ tự pull image python về để chạy
+        }
 
     stages {
         stage('Checkout') {
