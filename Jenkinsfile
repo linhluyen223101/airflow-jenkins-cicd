@@ -9,7 +9,8 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/luyen3112/test_jenkin.git'
+                git branch: 'main', url: 'https://github.com/luyen3112/test_jenkin.git',
+                credentialsId: 'luyenda_token_new'
             }
         }
 
