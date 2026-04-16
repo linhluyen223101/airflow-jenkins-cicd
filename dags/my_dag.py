@@ -44,5 +44,7 @@ with DAG(
         bash_command='echo "Pipeline executed successfully!"',
     )
 
+    
+
     # Thiết lập phụ thuộc (Dependency)
     check_kafka >> run_spark >> send_notification
